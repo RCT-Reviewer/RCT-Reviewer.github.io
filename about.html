@@ -332,13 +332,15 @@
                         convert text into high-dimensional sparse matrices.</li>
                     <li><strong>Classification</strong>:
                         <ul>
-                            <li>MiniClassifier: A lightweight Linear SVM wrapper that loads pre-trained
-                                <code>.npz</code> weights.</li>
+                            <li><strong>SVM component</strong>: <code>MiniClassifier</code>, a lightweight linear SVM
+                                wrapper that loads pre-trained <code>.npz</code> weights as part of the screening ensemble.</li>
                             <li><strong>CNN Ensemble</strong>: All ten original CNN HDF5 models are executed through a
                                 NumPy forward pass (<code>rct_reviewer/ml/cnn_runner.py</code>), so no TensorFlow/Keras
-                                is required. The SVM+CNN ensemble is used by default; an optional MEDLINE publication-type
-                                feature (ptyp) enables the full SVM+CNN+ptyp mode. If CNN weights are unavailable the tool
-                                falls back to SVM-only (F1 0.972 vs 0.925, Tier B).
+                                is required. The full SVM+CNN ensemble is the normal pipeline and is used by default; an
+                                optional MEDLINE publication-type feature (ptyp) enables the full SVM+CNN+ptyp mode. If
+                                CNN weights cannot be downloaded, the app warns the user and temporarily uses a reduced
+                                SVM fallback while retrying later. As an ablation experiment (not the tool's pipeline),
+                                we also tested the original SVM classifier alone (F1 0.972 vs 0.925, Tier B).
                             </li>
                         </ul>
                     </li>
@@ -458,9 +460,9 @@
                                 <td><strong>Same Weights</strong>: SVM + CNN (NumPy forward pass) + optional ptyp</td>
                             </tr>
                             <tr>
-                                <td><strong>SVM-only ablation (vs full ensemble)</strong></td>
+                                <td><strong>Ablation experiment (comparison only; not the tool pipeline)</strong></td>
                                 <td>Full ensemble F1 0.969 stored / 0.972 live</td>
-                                <td>F1 drops 0.972 → 0.925 (Tier B, p &lt; 0.0001)</td>
+                                <td>We also tested the original SVM classifier alone: F1 0.925 (Tier B); RCT-Reviewer runs the full SVM+CNN(+ptyp) ensemble, F1 0.972 (p &lt; 0.0001)</td>
                             </tr>
                             <tr>
                                 <td><strong>Core Purpose</strong></td>
@@ -475,7 +477,7 @@
                             <tr>
                                 <td><strong>Risk of Bias Accuracy</strong></td>
                                 <td>~71.0% agreement accuracy vs expert consensus</td>
-                                <td>Identical SVM weights (verified Tier C); 60.7–76.4% human concordance, &kappa; 0.13–0.49 (Tier E, n=331)</td>
+                                <td>Identical RoB model weights (verified Tier C); 60.7–76.4% human concordance, &kappa; 0.13–0.49 (Tier E, n=331)</td>
                             </tr>
                             <tr>
                                 <td><strong>Supporting Text Precision</strong></td>
@@ -501,16 +503,18 @@
                     </table>
                 </div>
 
-                <h4>Note on SVM vs CNN</h4>
+                <h4>Note on the restored SVM+CNN ensemble</h4>
                 <p>RCT-Reviewer executes the original <strong>SVM+CNN ensemble</strong> by loading the ten original CNN
                     HDF5 weight files and running their forward pass in NumPy (<code>rct_reviewer/ml/cnn_runner.py</code>);
-                    TensorFlow/Keras is not required. The SVM path is bit-identical to the original code, and the live
-                    CNN/full ensemble reproduces the stored 2016 outputs at 99.2% / 99.5% decision agreement. The
-                    SVM-only fallback remains available if CNN weights are missing and is documented as the Tier B
-                    ablation (F1 0.972 vs 0.925). <code>RCTRobot.predict(..., ptyp=...)</code> also supports the full
-                    <strong>SVM+CNN+ptyp</strong> ensemble when MEDLINE publication-type tags are available; the web app
-                    exposes this as an optional selector (PDF uploads default to SVM+CNN without ptyp, matching the
-                    original <code>pdf_annotate</code> behavior).</p>
+                    TensorFlow/Keras is not required. The full SVM+CNN ensemble is the normal pipeline and is used by
+                    default. The refactored SVM component is bit-identical to the original code, and the live
+                    CNN/full ensemble reproduces the stored 2016 outputs at 99.2% / 99.5% decision agreement. If CNN
+                    weights cannot be downloaded, the app warns the user and temporarily uses a reduced SVM fallback
+                    while retrying later. As an ablation experiment (not the tool's pipeline), we also tested the
+                    original SVM classifier alone (F1 0.972 vs 0.925, Tier B). <code>RCTRobot.predict(..., ptyp=...)</code>
+                    also supports the full <strong>SVM+CNN+ptyp</strong> ensemble when MEDLINE publication-type tags are
+                    available; the web app exposes this as an optional selector (PDF uploads default to SVM+CNN without
+                    ptyp, matching the original <code>pdf_annotate</code> behavior).</p>
 
                 <blockquote>
                     <strong>Online Deployment:</strong> The default hosted version at <a

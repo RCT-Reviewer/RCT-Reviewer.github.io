@@ -677,8 +677,9 @@ reference code (2022 master snapshot; 2016–17 models) using a <strong>five-tie
                                 full <strong>SVM+CNN+ptyp ensemble</strong> achieved <strong>96.8% accuracy</strong>
                                 (98.1% sensitivity, 95.1% specificity, 0.972 F1, 0.935 Cohen's &kappa;, 0.987 ROC AUC).
                                 The default PDF mode (SVM+CNN without publication-type features) achieves
-                                <strong>95.2% accuracy</strong> (0.957 F1, &kappa; 0.903); the SVM-only fallback scores
-                                91.5% accuracy (0.925 F1, &kappa; 0.826).</p>
+                                <strong>95.2% accuracy</strong> (0.957 F1, &kappa; 0.903). RCT-Reviewer runs the full
+                                SVM+CNN ensemble by default; as an ablation experiment (not the tool's pipeline), we also
+                                tested the original SVM classifier alone (F1 0.925 vs 0.972, Tier B).</p>
                         </div>
                     </li>
                     <li class="step-item">
@@ -687,10 +688,11 @@ reference code (2022 master snapshot; 2016–17 models) using a <strong>five-tie
                             <h3 class="step-item__title">100% Fidelity to the Original</h3>
                             <p class="step-item__text">Risk of Bias judgments agree with the original RobotReviewer reference code (2022 master snapshot) on all
                                 <strong>6,018 document &times; domain comparisons</strong> (&kappa; = 1.0), with
-                                identical sentence scores and identical vectorizer matrices on 14/14 probes. The SVM path is bit-identical
-                                (751/751, max |&Delta;| = 0.0); the live original CNN/full ensemble reproduces stored
-                                2016 decisions at 99.2% / 99.5% agreement (&kappa; 0.984 / 0.989). Restoring the full
-                                ensemble recovers the screening gap (F1 0.972 vs 0.925 SVM-only, Tier B).</p>
+                                identical sentence scores and identical vectorizer matrices on 14/14 probes. The refactored SVM
+                                component is bit-identical (751/751, max |&Delta;| = 0.0); the live original CNN/full ensemble
+                                reproduces stored 2016 decisions at 99.2% / 99.5% agreement (&kappa; 0.984 / 0.989). We also
+                                tested the original SVM classifier alone as an ablation experiment (F1 0.925 vs 0.972 for
+                                the full ensemble, Tier B).</p>
                         </div>
                     </li>
                     <li class="step-item">
