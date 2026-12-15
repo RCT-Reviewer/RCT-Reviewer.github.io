@@ -85,7 +85,7 @@
     }
     </script>
 
-    <link rel="preload" as="image" href="assets/banner_transparent.png" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/banner_transparent.png?v=2" fetchpriority="high">
     <link rel="preload" as="image" href="assets/banner1.png" fetchpriority="high">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="apple-touch-icon" href="assets/banner1.png">
@@ -98,7 +98,7 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
 
     <style>
         #about-content {
@@ -195,12 +195,12 @@
         }
 
         #about-content pre {
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid var(--border-light);
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
             border-radius: var(--radius);
             padding: 1rem;
             overflow-x: auto;
-            color: var(--text);
+            color: var(--code-text);
             font-family: "Source Code Pro", "SF Mono", "Fira Code", "Cascadia Code", monospace;
             font-size: 0.9rem;
             line-height: 1.6;
@@ -208,23 +208,30 @@
         }
 
         #about-content code {
-            background: rgba(127, 127, 127, 0.15);
+            background: var(--inline-code-bg);
+            border: 1px solid var(--inline-code-border);
             padding: 0.15em 0.4em;
             border-radius: 3px;
             font-size: 0.9em;
-            color: var(--text);
+            color: var(--inline-code-text);
         }
 
         #about-content pre code {
             background: none;
+            border: none;
             padding: 0;
-            color: var(--text);
+            color: var(--code-text);
         }
 
-        [data-theme="dark"] #about-content pre,
+        [data-theme="dark"] #about-content pre {
+            background: var(--code-bg);
+            border-color: var(--code-border);
+            color: var(--code-text);
+        }
+
         [data-theme="dark"] #about-content pre code,
         [data-theme="dark"] #about-content td strong {
-            color: var(--green);
+            color: var(--code-text);
         }
 
         #about-content details {
@@ -282,8 +289,10 @@
             </nav>
 
             <figure class="banner-figure banner-figure--hero">
-<img src="assets/banner_transparent.png" alt="RCT-Reviewer Automated Machine Learning Tool for Systematic Reviews"
-    title="RCT-Reviewer" width="730" height="340" class="banner-image" fetchpriority="high">
+<img src="assets/banner_transparent.png?v=2" alt="RCT-Reviewer Automated Machine Learning Tool for Systematic Reviews"
+    title="RCT-Reviewer" width="730" height="340" class="banner-image banner-image--light" fetchpriority="high">
+<img src="assets/banner_transparent_dark.png" alt="RCT-Reviewer Automated Machine Learning Tool for Systematic Reviews"
+    title="RCT-Reviewer" width="730" height="340" class="banner-image banner-image--dark">
             </figure>
         </header>
 

@@ -14,6 +14,12 @@
     --green: #2da14e;
     --green-bg: rgba(46, 160, 67, 0.05);
     --green-border: rgba(46, 160, 67, 0.2);
+    --code-bg: #f4f5f7;
+    --code-text: #1f2328;
+    --code-border: #d8dce2;
+    --inline-code-bg: #eef0f3;
+    --inline-code-text: #1f2937;
+    --inline-code-border: #dfe3e8;
 
     --max-width: 730px;
     --radius: 6px;
@@ -38,6 +44,12 @@
     --green: #6fca85;
     --green-bg: rgba(46, 160, 67, 0.08);
     --green-border: rgba(46, 160, 67, 0.25);
+    --code-bg: rgba(0, 0, 0, 0.35);
+    --code-text: #6fca85;
+    --code-border: #333333;
+    --inline-code-bg: rgba(255, 255, 255, 0.08);
+    --inline-code-text: #ECECEC;
+    --inline-code-border: rgba(255, 255, 255, 0.10);
 }
 
 *,
@@ -86,11 +98,12 @@ a:hover {
 
 code {
     font-family: "Source Code Pro", "SF Mono", "Fira Code", "Cascadia Code", monospace;
-    background: rgba(127, 127, 127, 0.15);
+    background: var(--inline-code-bg);
+    border: 1px solid var(--inline-code-border);
     padding: 0.15em 0.4em;
     border-radius: 3px;
     font-size: 0.88em;
-    color: var(--text);
+    color: var(--inline-code-text);
 }
 
 img {
@@ -221,6 +234,18 @@ img {
     margin: 0 auto;
     display: block;
     object-fit: cover;
+}
+
+.banner-image--dark {
+    display: none;
+}
+
+[data-theme="dark"] .banner-image--light {
+    display: none;
+}
+
+[data-theme="dark"] .banner-image--dark {
+    display: block;
 }
 
 .banner-caption {
@@ -375,8 +400,8 @@ img {
 }
 
 .code-block {
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid var(--border-light);
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
     border-radius: var(--radius);
     padding: 1rem 1.15rem;
     overflow-x: auto;
@@ -388,15 +413,16 @@ img {
 
 .code-block code {
     background: none;
+    border: none;
     padding: 0;
     font-size: 0.82rem;
-    color: var(--text);
+    color: var(--code-text);
     white-space: pre;
     line-height: 1.7;
 }
 
 [data-theme="dark"] .code-block code {
-    color: var(--green);
+    color: var(--code-text);
 }
 
 .faq-list {
@@ -706,7 +732,7 @@ img {
 }
 
 #cite-output {
-    color: var(--text);
+    color: var(--code-text);
     white-space: pre-wrap;
     word-break: break-word;
     margin: 0;
