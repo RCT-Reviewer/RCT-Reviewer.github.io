@@ -353,7 +353,7 @@
                 "name": "How accurate is RCT-Reviewer at assessing Risk of Bias?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "RCT-Reviewer achieves 71.0% accuracy on Risk of Bias judgments, performing within 8% of human expert consensus (which stands at 78.3%). It also demonstrates 87% precision and 90% recall for identifying the exact text snippets that support each bias judgment."
+                    "text": "These figures are inherited from the original RobotReviewer studies (not re-measured in this validation): 71.0% accuracy on Risk of Bias judgments, within 8% of human expert consensus (78.3%), and 87% precision and 90% recall for supporting text snippets."
                 }
             },
             {
@@ -660,25 +660,32 @@
 
             <section id="validation" aria-labelledby="validation-heading">
                 <h2 id="validation-heading" class="section-heading">Validated Against the Original RobotReviewer</h2>
-                <p class="qs-intro">RCT-Reviewer has been independently validated against the original 2017
-RobotReviewer implementation using a <strong>five-tier validation harness</strong>. Key results:</p>
+                <p class="qs-intro">RCT-Reviewer has been independently validated against the original RobotReviewer
+reference code (2022 master snapshot; 2016–17 models) using a <strong>five-tier validation harness</strong>. Key results:</p>
+                <p class="qs-note"><strong>Benchmark scope caveat:</strong> Clinical Hedges ground truth (<code>hedges_is_rct=1</code>) requires a rigorous treatment RCT assessed from full text (original article, treatment purpose, random allocation, ≥80% follow-up, analysis consistent with design), not merely any report of a randomised trial; the tool's production target is broader RCT-report screening.</p>
                 <ol class="steps-list">
                     <li class="step-item">
                         <span class="step-item__number" aria-hidden="true">1</span>
                         <div class="step-item__content">
                             <h3 class="step-item__title">Strong Predictive Validity</h3>
-                            <p class="step-item__text">On 751 human-labelled Clinical Hedges records, RCT-Reviewer
-                                achieved <strong>91.5% accuracy</strong> (94.1% sensitivity, 88.1% specificity, 0.925
-                                F1, 0.966 ROC AUC).</p>
+                            <p class="step-item__text">On 751 human-labelled Clinical Hedges records, the restored
+                                full <strong>SVM+CNN+ptyp ensemble</strong> achieved <strong>96.8% accuracy</strong>
+                                (98.1% sensitivity, 95.1% specificity, 0.972 F1, 0.935 Cohen's &kappa;, 0.987 ROC AUC).
+                                The default PDF mode (SVM+CNN without publication-type features) achieves
+                                <strong>95.2% accuracy</strong> (0.957 F1, &kappa; 0.903); the SVM-only fallback scores
+                                91.5% accuracy (0.925 F1, &kappa; 0.826).</p>
                         </div>
                     </li>
                     <li class="step-item">
                         <span class="step-item__number" aria-hidden="true">2</span>
                         <div class="step-item__content">
                             <h3 class="step-item__title">100% Fidelity to the Original</h3>
-                            <p class="step-item__text">Risk of Bias judgments agree with the original 2017 code on all
+                            <p class="step-item__text">Risk of Bias judgments agree with the original RobotReviewer reference code (2022 master snapshot) on all
                                 <strong>6,018 document &times; domain comparisons</strong> (&kappa; = 1.0), with
-                                identical sentence scores and vectorizer outputs.</p>
+                                identical sentence scores and identical vectorizer matrices on 14/14 probes. The SVM path is bit-identical
+                                (751/751, max |&Delta;| = 0.0); the live original CNN/full ensemble reproduces stored
+                                2016 decisions at 99.2% / 99.5% agreement (&kappa; 0.984 / 0.989). Restoring the full
+                                ensemble recovers the screening gap (F1 0.972 vs 0.925 SVM-only, Tier B).</p>
                         </div>
                     </li>
                     <li class="step-item">
@@ -686,14 +693,15 @@ RobotReviewer implementation using a <strong>five-tier validation harness</stron
                         <div class="step-item__content">
                             <h3 class="step-item__title">Robust PDF Parsing</h3>
                             <p class="step-item__text"><strong>1,000/1,000 PDFs</strong> parsed successfully, with a
-                                median processing time of 1.57 seconds per PDF.
+                                median processing time of 1.57 seconds per PDF and linear scaling with document length
+                                (Pearson r = 0.97, max 4.05 s).</p>
                         </div>
                     </li>
                     <li class="step-item">
                         <span class="step-item__number" aria-hidden="true">4</span>
                         <div class="step-item__content">
                             <h3 class="step-item__title">External Human Validity</h3>
-                            <p class="step-item__text">Evaluated against human consensus on a 313-trial open-access subset (Tian 2024), demonstrating comparable agreement (&kappa; 0.12–0.48) to the original tool.</p>
+                            <p class="step-item__text">Evaluated against human consensus on a <strong>331-trial</strong> open-access subset (Tian 2024): concordance 60.7–76.4% across four RoB domains (&kappa; 0.25/0.21/0.49/0.13). Original deposited labels on the same subset score higher (&kappa; 0.24–0.60), consistent with PDF-source and parser differences; on identical text the original and refactored implementations agree on <strong>100.0%</strong> of judgements (cross-source agreement 78.7%).</p>
                         </div>
                     </li>
                 </ol>
@@ -710,16 +718,6 @@ RobotReviewer implementation using a <strong>five-tier validation harness</stron
                     <source src="assets/video.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
-                <div class="youtube-link-container">
-                    <a href="https://www.youtube.com/watch?v=Hbdq6Ifaop8" target="_blank" rel="noopener"
-                        class="youtube-link">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#b0b0b0" aria-hidden="true">
-                            <path
-                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                        </svg>
-                        <span>A Demonstration of RCT Reviewer - Automatic Risk of Bias synthesis of RCTs</span>
-                    </a>
-                </div>
             </section>
 
             <hr class="divider" role="separator">
