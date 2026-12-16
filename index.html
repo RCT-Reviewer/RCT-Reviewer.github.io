@@ -275,7 +275,7 @@
         "@context": "https://schema.org",
         "@type": "ImageObject",
         "name": "RCT-Reviewer — Feature Banner",
-        "description": "Feature banner for RCT-Reviewer highlighting automated Risk of Bias judgments with 71% accuracy and 87% precision.",
+        "description": "Feature banner for RCT-Reviewer highlighting automated Risk of Bias judgments with 71% accuracy and 87% precision (same original RobotReviewer models).",
         "url": "https://rct-reviewer.github.io/assets/banner11.png",
         "contentUrl": "https://rct-reviewer.github.io/assets/banner11.png",
         "encodingFormat": "image/png",
@@ -355,7 +355,7 @@
                 "name": "How accurate is RCT-Reviewer at assessing Risk of Bias?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "These figures are inherited from the original RobotReviewer studies (not re-measured in this validation): 71.0% accuracy on Risk of Bias judgments, within 8% of human expert consensus (78.3%), and 87% precision and 90% recall for supporting text snippets."
+                    "text": "These figures are inherited from the original RobotReviewer studies (not re-measured in this validation) and are the same as original RobotReviewer (same) because the same models are used: 71.0% accuracy on Risk of Bias judgments, within 8% of human expert consensus (78.3%), and 87% precision and 90% recall for supporting text snippets."
                 }
             },
             {
@@ -432,7 +432,7 @@
             {"@type": "HowToStep", "position": 1, "name": "Open RCT-Reviewer Online", "text": "Go to https://rct-reviewer.streamlit.app/ to launch the RCT-Reviewer web application."},
             {"@type": "HowToStep", "position": 2, "name": "Upload a clinical trial PDF", "text": "Upload the randomized controlled trial PDF you want to assess for Risk of Bias."},
             {"@type": "HowToStep", "position": 3, "name": "Run automated assessment", "text": "RCT-Reviewer runs its machine-learning models trained on 12,808 RCTs to produce automated Risk of Bias judgments."},
-            {"@type": "HowToStep", "position": 4, "name": "Review highlighted evidence snippets", "text": "Inspect the supporting text snippets (87% precision, 90% recall) highlighted directly in the PDF."},
+            {"@type": "HowToStep", "position": 4, "name": "Review highlighted evidence snippets", "text": "Inspect the supporting text snippets (87% precision, 90% recall; same original extraction models) highlighted directly in the PDF."},
             {"@type": "HowToStep", "position": 5, "name": "Use as a third-party tiebreaker", "text": "When two independent human reviewers disagree, use RCT-Reviewer's judgment as an objective third opinion to resolve the tie."}
         ]
     }
@@ -617,15 +617,15 @@
             <section id="why-use" aria-labelledby="why-heading">
                 <h2 id="why-heading" class="section-heading">Why Use RCT-Reviewer?</h2>
 <p class="qs-intro">RCT-Reviewer is designed as an <strong>automated ML third-party tiebreaker</strong> for
-    Cochrane RoB and systematic reviews. Unlike generative AI, this structured machine learning model provides an instant, objective, and data-driven third opinion to resolve ties without the risk of hallucination.</p>
+    Cochrane RoB and systematic reviews. Unlike generative AI, this structured machine learning model provides an instant, objective, and data-driven third opinion to resolve ties without the risk of hallucination. The performance figures below are inherited from the original RobotReviewer studies and are <strong>the same as the original RobotReviewer (same)</strong> because the models are identical.</p>
                 <ol class="steps-list">
                     <li class="step-item">
                         <span class="step-item__number" aria-hidden="true">1</span>
                         <div class="step-item__content">
                             <h3 class="step-item__title">Near-Human Accuracy</h3>
-                            <p class="step-item__text">The system achieves <strong>71.0% accuracy</strong> for Risk of
-                                Bias judgments, performing within <strong>&lt;8% of human expert consensus</strong>
-                                (which stands at 78.3%) [1].</p>
+                            <p class="step-item__text">The models achieve <strong>71.0% accuracy (same)</strong> for
+                                Risk of Bias judgments, performing within <strong>&lt;8% of human expert consensus</strong>
+                                (which stands at 78.3%) [1] <strong>(same as original RobotReviewer)</strong>.</p>
                         </div>
                     </li>
                     <li class="step-item">
@@ -633,8 +633,8 @@
                         <div class="step-item__content">
                             <h3 class="step-item__title">Highly Precise Extraction</h3>
                             <p class="step-item__text">In a randomized Cochrane user trial, the models demonstrated
-                                <strong>87% Precision</strong> and <strong>90% Recall</strong> for identifying the exact
-                                text snippets supporting the bias judgment [2].
+                                <strong>87% Precision</strong> and <strong>90% Recall (same)</strong> for identifying the exact
+                                text snippets supporting the bias judgment [2] <strong>(same extraction models)</strong>.
                             </p>
                         </div>
                     </li>
@@ -642,9 +642,9 @@
                         <span class="step-item__number" aria-hidden="true">3</span>
                         <div class="step-item__content">
                             <h3 class="step-item__title">Validated Acceptance</h3>
-                            <p class="step-item__text">Real-world feasibility studies show that human reviewers accept
-                                the tool's judgments at a rate equal to that of their human peers (Risk Ratio 1.02) [3].
-                            </p>
+                            <p class="step-item__text">Real-world feasibility studies of the same RobotReviewer model show
+                                that human reviewers accept its judgments at a rate equal to that of their human peers
+                                (Risk Ratio 1.02) [3] <strong>(same model)</strong>.</p>
                         </div>
                     </li>
                   <li class="step-item">
@@ -653,7 +653,8 @@
                           <h3 class="step-item__title">Rigorous Methodology</h3>
                           <p class="step-item__text">Developed by Marshall, Kuiper, and Wallace, the models were
                               trained on <strong>12,808 clinical trial PDFs</strong> using "distant supervision" to
-                              ensure high-quality classification without prohibitive manual labeling costs [1,4].</p>
+                              ensure high-quality classification without prohibitive manual labeling costs [1,4]
+                              <strong>(same original models)</strong>.</p>
                       </div>
                   </li>
               </ol>
@@ -670,7 +671,7 @@
                 <h2 id="validation-heading" class="section-heading">Validated Against the Original RobotReviewer</h2>
                 <p class="qs-intro">RCT-Reviewer has been independently validated against the original RobotReviewer
 reference code (2022 master snapshot; 2016–17 models) using a <strong>five-tier validation harness</strong>. Key results:</p>
-                <p class="qs-note"><strong>Benchmark scope caveat:</strong> Clinical Hedges ground truth (<code>hedges_is_rct=1</code>) requires a rigorous treatment RCT assessed from full text (original article, treatment purpose, random allocation, ≥80% follow-up, analysis consistent with design), not merely any report of a randomised trial; the tool's production target is broader RCT-report screening.</p>
+                <p class="qs-note"><strong>Benchmark scope caveat (RCT screening):</strong> Clinical Hedges ground truth (<code>hedges_is_rct=1</code>) requires a rigorous treatment RCT assessed from full text (original article, treatment purpose, random allocation, ≥80% follow-up, analysis consistent with design), not merely any report of a randomised trial; the tool's production target is broader RCT-report screening. This scope difference does not change the inherited RoB accuracy (~71.0%) or extraction metrics (87% precision / 90% recall), which are <strong>the same as original RobotReviewer (same)</strong> because the models are identical.</p>
                 <ol class="steps-list">
                     <li class="step-item">
                         <span class="step-item__number" aria-hidden="true">1</span>

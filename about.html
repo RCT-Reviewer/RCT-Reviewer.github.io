@@ -428,12 +428,13 @@
                 <hr class="divider" role="separator">
 
                 <h3>🔄 Differences from Original RobotReviewer</h3>
+                <p class="qs-note"><strong>Same models, same inherited accuracy:</strong> RCT-Reviewer uses the original RobotReviewer trained weights. Rows marked <strong>(same)</strong> are unchanged results from the original RobotReviewer models, not new measurements.</p>
                 <div class="table-container">
                     <table>
                         <thead>
                             <tr>
                                 <th>Feature</th>
-                                <th>Original RobotReviewer (2017)</th>
+                                <th>Original RobotReviewer (2022 snapshot; 2016–17 models)</th>
                                 <th>RCT-Reviewer</th>
                             </tr>
                         </thead>
@@ -466,7 +467,7 @@
                             <tr>
                                 <td><strong>ML Core</strong></td>
                                 <td>SVM + CNN + publication-type ensemble</td>
-                                <td><strong>Same Weights</strong>: SVM + CNN (NumPy forward pass) + optional ptyp</td>
+                                <td><strong>Same weights (same)</strong>: SVM + CNN (NumPy forward pass) + optional ptyp</td>
                             </tr>
                             <tr>
                                 <td><strong>Ablation experiment (comparison only; not the tool pipeline)</strong></td>
@@ -476,27 +477,27 @@
                             <tr>
                                 <td><strong>Core Purpose</strong></td>
                                 <td>Automated Risk of Bias assessment for RCTs</td>
-                                <td>Modernized standalone implementation for automated Risk of Bias assessment</td>
+                                <td>Modernized standalone implementation for automated Risk of Bias assessment <strong>(same purpose)</strong></td>
                             </tr>
                             <tr>
                                 <td><strong>Underlying ML Research</strong></td>
                                 <td>Original ML models trained on 12,808 RCT PDFs</td>
-                                <td>Preserves the same trained ML models and weights</td>
+                                <td>Preserves the same trained ML models and weights <strong>(same)</strong></td>
                             </tr>
                             <tr>
                                 <td><strong>Risk of Bias Accuracy</strong></td>
                                 <td>~71.0% agreement accuracy vs expert consensus</td>
-                                <td>Identical RoB model weights (verified Tier C); 60.7–76.4% human concordance, &kappa; 0.13–0.49 (Tier E, n=331)</td>
+                                <td><strong>~71.0% (same)</strong>; identical RoB model weights (verified Tier C); external validation: 60.7–76.4% human concordance, &kappa; 0.13–0.49 (Tier E, n=331)</td>
                             </tr>
                             <tr>
                                 <td><strong>Supporting Text Precision</strong></td>
                                 <td>~87% precision for rationale extraction</td>
-                                <td>Same extraction models retained</td>
+                                <td><strong>~87% (same)</strong>; same extraction models retained</td>
                             </tr>
                             <tr>
                                 <td><strong>Supporting Text Recall</strong></td>
                                 <td>~90% recall</td>
-                                <td>Same extraction models retained</td>
+                                <td><strong>~90% (same)</strong>; same extraction models retained</td>
                             </tr>
                             <tr>
                                 <td><strong>Model Storage</strong></td>
